@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FURORA — A Digital Companion That Grows With You</title>
+  <meta name="description" content="Meet FURORA — an evolving digital companion designed for children (ages 6–12) with privacy, safety, and parental control at its core. FURORA doesn't level up. FURORA grows up.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Three.js & GSAP + ScrollTrigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- Sticky 3D Background Canvas -->
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Aurora Dynamic Mesh Background -->
+  <div class="aurora-ambient" aria-hidden="true">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+    <div class="aurora-ribbon ribbon-1"></div>
+    <div class="aurora-ribbon ribbon-2"></div>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" aria-label="FURORA Home">
+        <img src="assets/logo.png" alt="FURORA Logo" class="logo-img">
+      </a>
+      
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#creatures" class="nav-link">Meet FURORA</a></li>
+          <li><a href="#pillars" class="nav-link">Experience Pillars</a></li>
+          <li><a href="#growth" class="nav-link">Growth</a></li>
+          <li><a href="#for-parents" class="nav-link">For Parents</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#final-cta" class="btn btn-primary nav-cta glow-btn">
+          <span>GET STARTED</span>
+          <span class="btn-sparkle">✦</span>
+        </a>
+        <button class="hamburger-btn" id="hamburger-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-menu" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#how-it-works" class="mobile-link">How It Works</a></li>
+        <li><a href="#creatures" class="mobile-link">Meet FURORA</a></li>
+        <li><a href="#pillars" class="mobile-link">Experience Pillars</a></li>
+        <li><a href="#growth" class="mobile-link">Growth</a></li>
+        <li><a href="#for-parents" class="mobile-link">For Parents</a></li>
+        <li><a href="#faq" class="mobile-link">FAQ</a></li>
+        <li><a href="#final-cta" class="btn btn-primary mobile-btn">GET STARTED</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1 — HERO -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content gsap-hero-reveal">
+          <div class="badge-pill">
+            <span class="sparkle">✦</span>
+            <span>A PREMIUM DIGITAL UNIVERSE FOR CHILDREN</span>
+          </div>
+          <h1 class="hero-headline">
+            WHAT IF YOUR PET COULD <span class="gradient-text">GROW WITH YOU?</span>
+          </h1>
+          <p class="hero-subtext">
+            Meet <strong>FURORA</strong> — a digital companion that learns what makes you unique, develops its own personality, and grows alongside you through every shared experience.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#creatures" class="btn btn-primary btn-large glow-effect magnetic-btn">
+              <span>MEET YOUR FURORA</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary btn-large magnetic-btn">
+              <span>SEE HOW IT WORKS</span>
+            </a>
+          </div>
+          <div class="hero-trust-micro">
+            <span class="shield-icon">🛡️</span>
+            <span>Parent-controlled & privacy-conscious by design</span>
+          </div>
+        </div>
+
+        <div class="hero-visual gsap-hero-visual">
+          <div class="hero-image-wrapper tilt-card">
+            <img src="assets/hero-child-furora.png" alt="Child sitting together with their mythical lavender Furora companion" class="hero-main-img">
+            <div class="visual-glow-overlay"></div>
+            
+            <!-- Floating Interactive Card Badges -->
+            <div class="floating-badge hero-card-1 float-anim-1">
+              <div class="badge-icon">🔮</div>
+              <div class="badge-text">
+                <strong>Furora Core</strong>
+                <span>Learns & Evolves Daily</span>
+              </div>
+            </div>
+
+            <div class="floating-badge hero-card-2 float-anim-2">
+              <div class="badge-icon">🐾</div>
+              <div class="badge-text">
+                <strong>Personal Bond</strong>
+                <span>Not Just Numerical Levels</span>
+              </div>
+            </div>
+
+            <div class="floating-badge hero-card-3 float-anim-3">
+              <div class="badge-icon">💖</div>
+              <div class="badge-text">
+                <strong>CARE • PLAY • LEARN • EXPLORE</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Scroll Indicator -->
+      <a href="#big-idea" class="scroll-indicator" aria-label="Scroll Down">
+        <span class="scroll-text">EXPLORE THE UNIVERSE</span>
+        <div class="scroll-chevron"></div>
+      </a>
+    </section>
+
+    <!-- SECTION 2 — THE BIG IDEA -->
+    <section class="big-idea-section section-padding" id="big-idea">
+      <div class="container text-center max-w-850">
+        <div class="section-tag gsap-reveal">THE PHILOSOPHY</div>
+        <h2 class="section-title gsap-reveal">
+          NOT JUST A PET. <br><span class="gradient-text">A COMPANION THAT GROWS WITH YOU.</span>
+        </h2>
+        <p class="section-description gsap-reveal">
+          FURORA is an evolving digital companion designed around shared experiences. You choose it, discover yourself with it, build memories together, and over time, it becomes uniquely yours.
+        </p>
+
+        <!-- Elevated Glassmorphic Philosophy Showcase Card -->
+        <div class="philosophy-card gsap-reveal tilt-card">
+          <div class="card-glow-bg"></div>
+          <div class="quote-symbol">“</div>
+          <div class="quote-body">
+            <h3 class="quote-highlight">FURORA DOESN'T LEVEL UP. FURORA GROWS UP.</h3>
+            <p class="quote-subtext">Progression is personal, not just numerical. Your Furora doesn't simply get stronger because of points—it develops a deeper personality because of you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — HOW IT WORKS -->
+    <section class="how-it-works-section section-padding" id="how-it-works">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag gsap-reveal">THE FOUR STAGES</div>
+          <h2 class="section-title gsap-reveal">HOW <span class="gradient-text">FURORA</span> WORKS</h2>
+          <p class="section-subtitle gsap-reveal">Four steps to an evolving digital friendship.</p>
+        </div>
+
+        <div class="journey-wrapper">
+          <!-- Animated Progress Path Line -->
+          <div class="journey-progress-line" id="journey-line">
+            <div class="line-fill" id="line-fill"></div>
+          </div>
+
+          <div class="journey-grid">
+            <!-- Step 1 -->
+            <div class="journey-card gsap-step-card" data-step="1">
+              <div class="journey-number">01</div>
+              <div class="journey-icon-wrap">
+                <span class="journey-icon">✨</span>
+              </div>
+              <h3 class="journey-title">CHOOSE</h3>
+              <p class="journey-desc">Select your companion creature category. Your choice becomes your personal FURORA.</p>
+              <div class="step-tag">Step 1 • Selection</div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="journey-card gsap-step-card" data-step="2">
+              <div class="journey-number">02</div>
+              <div class="journey-icon-wrap">
+                <span class="journey-icon">🔮</span>
+              </div>
+              <h3 class="journey-title">DISCOVER</h3>
+              <p class="journey-desc">Explore your interests, choices, questions, and curiosity through floating activity bubbles.</p>
+              <div class="step-tag">Step 2 • Insight</div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="journey-card gsap-step-card" data-step="3">
+              <div class="journey-number">03</div>
+              <div class="journey-icon-wrap">
+                <span class="journey-icon">💖</span>
+              </div>
+              <h3 class="journey-title">CONNECT</h3>
+              <p class="journey-desc">Care, play, learn, and explore together. Every moment builds shared memory energy.</p>
+              <div class="step-tag">Step 3 • Bond</div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="journey-card gsap-step-card" data-step="4">
+              <div class="journey-number">04</div>
+              <div class="journey-icon-wrap">
+                <span class="journey-icon">🌱</span>
+              </div>
+              <h3 class="journey-title">GROW</h3>
+              <p class="journey-desc">Watch your FURORA develop a deep, expressive personality uniquely shaped by you.</p>
+              <div class="step-tag">Step 4 • Evolution</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — CHOOSE YOUR CREATURE -->
+    <section class="creature-section section-padding" id="creatures">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag gsap-reveal">CREATURE SELECTION</div>
+          <h2 class="section-title gsap-reveal">CHOOSE YOUR <span class="gradient-text">COMPANION</span></h2>
+          <p class="section-subtitle gsap-reveal">Select a creature to preview how your Furora journey begins.</p>
+        </div>
+
+        <!-- Creature Nav Tabs -->
+        <div class="creature-tabs-wrapper gsap-reveal">
+          <div class="creature-tabs" role="tablist" aria-label="Creature Categories">
+            <button class="creature-tab active" data-creature="kitty" role="tab" aria-selected="true">
+              <span class="tab-icon">🐱</span>
+              <span>Kitty</span>
+            </button>
+            <button class="creature-tab" data-creature="puppy" role="tab" aria-selected="false">
+              <span class="tab-icon">🐶</span>
+              <span>Puppy</span>
+            </button>
+            <button class="creature-tab" data-creature="rabbit" role="tab" aria-selected="false">
+              <span class="tab-icon">🐰</span>
+              <span>Rabbit</span>
+            </button>
+            <button class="creature-tab" data-creature="robo" role="tab" aria-selected="false">
+              <span class="tab-icon">🤖</span>
+              <span>Robo</span>
+            </button>
+            <button class="creature-tab" data-creature="unicorn" role="tab" aria-selected="false">
+              <span class="tab-icon">🦄</span>
+              <span>Unicorn</span>
+            </button>
+            <button class="creature-tab" data-creature="dragon" role="tab" aria-selected="false">
+              <span class="tab-icon">🐉</span>
+              <span>Dragon</span>
+            </button>
+            <button class="creature-tab" data-creature="dinosaur" role="tab" aria-selected="false">
+              <span class="tab-icon">🦖</span>
+              <span>Dinosaur</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Creature Holographic Stage -->
+        <div class="creature-stage gsap-reveal tilt-card">
+          <div class="creature-stage-grid">
+            <div class="creature-image-container">
+              <div class="creature-halo"></div>
+              <img id="creature-display-img" src="assets/creature-kitty.png" alt="Furora Companion Preview" class="creature-img">
+              <div class="core-sparkle-indicator">
+                <span class="core-dot"></span>
+                <span>Furora Core Active</span>
+              </div>
+            </div>
+
+            <div class="creature-info">
+              <div class="creature-badge" id="creature-type-badge">Mythical Feline Companion</div>
+              <h3 class="creature-name" id="creature-title">LAVENDER KITTY FURORA</h3>
+              <p class="creature-description" id="creature-desc">
+                Fluffy, curious, and deeply intuitive. Features soft lavender fur, expressive glowing violet eyes, cyan markings, and a warm Furora Core that reacts to your daily experiences.
+              </p>
+
+              <div class="traits-container">
+                <h4 class="traits-heading">Companion Traits & Potential</h4>
+                <div class="traits-grid" id="creature-traits">
+                  <span class="trait-tag">✨ High Curiosity</span>
+                  <span class="trait-tag">🎨 Creative Tendency</span>
+                  <span class="trait-tag">🎵 Musical Sensitivity</span>
+                  <span class="trait-tag">💖 Affectionate Bonding</span>
+                </div>
+              </div>
+
+              <div class="creature-cta-row">
+                <a href="#final-cta" class="btn btn-primary glow-btn magnetic-btn">
+                  <span>CHOOSE YOUR FURORA</span>
+                  <span class="btn-sparkle">✦</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — DISCOVER WHAT MAKES YOU… YOU -->
+    <section class="discover-section section-padding" id="discover">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag gsap-reveal">DISCOVERY SYSTEM</div>
+          <h2 class="section-title gsap-reveal">DISCOVER WHAT MAKES <span class="gradient-text">YOU… YOU.</span></h2>
+          <p class="section-subtitle gsap-reveal">Click interactive activity bubbles to send memory energy into the Furora Core.</p>
+        </div>
+
+        <div class="discover-interactive-stage gsap-reveal">
+          <!-- Floating Activity Bubbles Cloud -->
+          <div class="bubbles-cloud" id="bubbles-cloud">
+            <button class="activity-bubble bubble-1 float-anim-1" data-activity="Questions">
+              <span class="bubble-icon">❓</span>
+              <span class="bubble-label">Questions</span>
+            </button>
+            <button class="activity-bubble bubble-2 float-anim-2" data-activity="Games">
+              <span class="bubble-icon">🎮</span>
+              <span class="bubble-label">Games</span>
+            </button>
+            <button class="activity-bubble bubble-3 float-anim-3" data-activity="Music">
+              <span class="bubble-icon">🎵</span>
+              <span class="bubble-label">Music</span>
+            </button>
+            <button class="activity-bubble bubble-4 float-anim-1" data-activity="Art">
+              <span class="bubble-icon">🎨</span>
+              <span class="bubble-label">Art</span>
+            </button>
+            <button class="activity-bubble bubble-5 float-anim-2" data-activity="Books">
+              <span class="bubble-icon">📚</span>
+              <span class="bubble-label">Books</span>
+            </button>
+            <button class="activity-bubble bubble-6 float-anim-3" data-activity="Sports">
+              <span class="bubble-icon">⚽</span>
+              <span class="bubble-label">Sports</span>
+            </button>
+            <button class="activity-bubble bubble-7 float-anim-1" data-activity="Science">
+              <span class="bubble-icon">🔬</span>
+              <span class="bubble-label">Science</span>
+            </button>
+            <button class="activity-bubble bubble-8 float-anim-2" data-activity="Creativity">
+              <span class="bubble-icon">💡</span>
+              <span class="bubble-label">Creativity</span>
+            </button>
+            <button class="activity-bubble bubble-9 float-anim-3" data-activity="Exploration">
+              <span class="bubble-icon">🧭</span>
+              <span class="bubble-label">Exploration</span>
+            </button>
+          </div>
+
+          <!-- Interactive Simulator Console -->
+          <div class="simulator-console tilt-card">
+            <div class="console-status">
+              <div class="core-pulse-icon">🔮</div>
+              <div class="status-info">
+                <span class="status-title">FURORA CORE INSIGHT</span>
+                <span class="status-subtitle" id="core-status-text">Click any activity bubble to share an experience...</span>
+              </div>
+            </div>
+            <div class="insight-counter">
+              <span id="memories-count">0</span>
+              <small>Memories Formed</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 — CARE. PLAY. LEARN. EXPLORE. -->
+    <section class="pillars-section section-padding" id="pillars">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag gsap-reveal">EXPERIENCE PILLARS</div>
+          <h2 class="section-title gsap-reveal">CARE. PLAY. <span class="gradient-text">LEARN. EXPLORE.</span></h2>
+          <p class="section-subtitle gsap-reveal">Every day offers new ways to connect and build lasting memories.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- CARE Card -->
+          <div class="pillar-card gsap-pillar-card tilt-card">
+            <div class="pillar-image-wrap">
+              <img src="assets/pillar-care.png" alt="Child caring for Furora" class="pillar-img">
+              <div class="pillar-badge badge-care">CARE</div>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">Nurture & Responsibility</h3>
+              <p class="pillar-desc">Look after your companion, build gentle daily routines, and develop a genuine sense of mutual care and responsibility.</p>
+            </div>
+          </div>
+
+          <!-- PLAY Card -->
+          <div class="pillar-card gsap-pillar-card tilt-card">
+            <div class="pillar-image-wrap">
+              <img src="assets/pillar-play.png" alt="Child playing with Furora" class="pillar-img">
+              <div class="pillar-badge badge-play">PLAY</div>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">Fun & Shared Joy</h3>
+              <p class="pillar-desc">Laugh, move, create, and play together. Shared moments build bright energy ribbons inside your Furora's glowing core.</p>
+            </div>
+          </div>
+
+          <!-- LEARN Card -->
+          <div class="pillar-card gsap-pillar-card tilt-card">
+            <div class="pillar-image-wrap">
+              <img src="assets/pillar-learn.png" alt="Child learning with Furora" class="pillar-img">
+              <div class="pillar-badge badge-learn">LEARN</div>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">Curiosity & Discovery</h3>
+              <p class="pillar-desc">Discover new ideas together. Teach your Furora what you find fascinating, from stars to stories and scientific wonders.</p>
+            </div>
+          </div>
+
+          <!-- EXPLORE Card -->
+          <div class="pillar-card gsap-pillar-card tilt-card">
+            <div class="pillar-image-wrap">
+              <img src="assets/pillar-explore.png" alt="Child exploring with Furora" class="pillar-img">
+              <div class="pillar-badge badge-explore">EXPLORE</div>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">Adventure & Imagination</h3>
+              <p class="pillar-desc">Turn everyday curiosity into magical adventures. Discover new environments, ideas, and creative paths together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 — PERSONALITY SYSTEM -->
+    <section class="personality-section section-padding" id="personality">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag gsap-reveal">PERSONALITY DEVELOPMENT</div>
+          <h2 class="section-title gsap-reveal">YOUR EXPERIENCES SHAPE <span class="gradient-text">WHO FURORA BECOMES.</span></h2>
+          <p class="section-subtitle gsap-reveal">As memories accumulate, your companion's expressions, behavior, and visual core evolve.</p>
+        </div>
+
+        <!-- Flow diagram -->
+        <div class="personality-flow gsap-reveal">
+          <div class="flow-step">
+            <div class="flow-icon">👦</div>
+            <h4>CHILD CHOICES</h4>
+            <p>Interests & activities</p>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step">
+            <div class="flow-icon">✨</div>
+            <h4>SHARED MEMORIES</h4>
+            <p>Daily interactions</p>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step highlight-step">
+            <div class="flow-icon">🔮</div>
+            <h4>FURORA CORE</h4>
+            <p>Absorbs experience energy</p>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step">
+            <div class="flow-icon">🦊</div>
+            <h4>EVOLVING PERSONALITY</h4>
+            <p>Unique expressions & traits</p>
+          </div>
+        </div>
+
+        <!-- Interactive Personality Simulator Sliders -->
+        <div class="personality-simulator-box gsap-reveal tilt-card">
+          <h3 class="sim-box-title">⚡ Interactive Personality Simulator</h3>
+          <p class="sim-box-subtitle">Drag sliders to test how child interest tendencies shape Furora's emerging personality archetype:</p>
+
+          <div class="sim-sliders-grid">
+            <div class="sim-slider-group">
+              <label for="slider-curiosity">Curiosity & Science: <span id="val-curiosity">75%</span></label>
+              <input type="range" id="slider-curiosity" min="0" max="100" value="75" class="sim-range">
+            </div>
+
+            <div class="sim-slider-group">
+              <label for="slider-creativity">Art & Music: <span id="val-creativity">85%</span></label>
+              <input type="range" id="slider-creativity" min="0" max="100" value="85" class="sim-range">
+            </div>
+
+            <div class="sim-slider-group">
+              <label for="slider-empathy">Care & Nurture: <span id="val-empathy">60%</span></label>
+              <input type="range" id="slider-empathy" min="0" max="100" value="60" class="sim-range">
+            </div>
+          </div>
+
+          <div class="sim-result-card">
+            <div class="sim-archetype-badge" id="sim-archetype-badge">ARCHETYPE: INQUISITIVE CREATIVE</div>
+            <p class="sim-result-desc" id="sim-result-desc">
+              Your Furora develops a highly curious, mischievous personality that dances to musical rhythms and asks inquisitive questions during storytime!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 — GROWTH JOURNEY -->
+    <section class="growth-section section-padding" id="growth">
+      <div class="container text-center">
+        <div class="section-tag gsap-reveal">EVOLUTION</div>
+        <h2 class="section-title gsap-reveal">FURORA DOESN'T LEVEL UP. <br><span class="gradient-text">FURORA GROWS UP.</span></h2>
+        <p class="section-subtitle gsap-reveal">Same recognizable companion. Deeper personality. Deeper relationship.</p>
+
+        <div class="growth-banner gsap-reveal tilt-card">
+          <img src="assets/growth-evolution.png" alt="Furora Growth Evolution Showcase" class="growth-banner-img">
+          <div class="growth-overlay-content">
+            <div class="growth-pill">DEEPER PERSONALITY OVER TIME</div>
+            <p>The goal isn't simply to make FURORA stronger. It's to make FURORA more personal to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9 — THE EMOTIONAL PAYOFF -->
+    <section class="emotional-payoff-section" id="emotional-payoff">
+      <div class="payoff-backdrop">
+        <img src="assets/sunset-hill.png" alt="Child and Furora sitting together on a grassy hill at sunset" class="payoff-bg-img">
+        <div class="payoff-gradient-overlay"></div>
+      </div>
+
+      <div class="container payoff-container text-center gsap-reveal">
+        <h2 class="payoff-headline">
+          YOU HELP YOUR PET GROW.<br>
+          <span class="highlight-gold">YOUR PET HELPS YOU GROW.</span>
+        </h2>
+        <p class="payoff-subtext">
+          Because the best companions don't just grow with you. They become part of your journey.
+        </p>
+        <div class="payoff-logo-wrap">
+          <img src="assets/logo.png" alt="FURORA Master Logo" class="payoff-logo">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10 — FOR PARENTS -->
+    <section class="parents-section section-padding" id="for-parents">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag tag-parent gsap-reveal">PARENT TRUST & SAFETY</div>
+          <h2 class="section-title gsap-reveal">DESIGNED FOR CHILDREN. <br><span class="gradient-text">BUILT WITH PARENTS IN MIND.</span></h2>
+          <p class="section-subtitle gsap-reveal">Responsible product design, child privacy, and parental control at the core.</p>
+        </div>
+
+        <div class="parents-grid">
+          <!-- Card 1 -->
+          <div class="parent-card gsap-parent-card tilt-card">
+            <div class="parent-card-icon">👨‍👩‍👧</div>
+            <h3>Parent-Controlled</h3>
+            <p>Parents create and manage child accounts, permissions, privacy settings, and access levels.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="parent-card gsap-parent-card tilt-card">
+            <div class="parent-card-icon">🔒</div>
+            <h3>Privacy-Conscious</h3>
+            <p>Built around strict data minimisation principles—collecting only what is necessary to provide the companion experience.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="parent-card gsap-parent-card tilt-card">
+            <div class="parent-card-icon">🚫</div>
+            <h3>No Targeted Advertising</h3>
+            <p>Designed around a subscription-first model. We do not show targeted advertising or sell children's data.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="parent-card gsap-parent-card tilt-card">
+            <div class="parent-card-icon">🛡️</div>
+            <h3>Safe AI Design</h3>
+            <p>AI interactions are strictly bounded with safety guardrails designed specifically for children.</p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="parent-card gsap-parent-card tilt-card">
+            <div class="parent-card-icon">🌱</div>
+            <h3>Responsible Product Design</h3>
+            <p>Child safety, emotional intelligence, and positive digital habits are treated as foundational product requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11 — WHY PARENTS WILL CARE -->
+    <section class="value-prop-section section-padding" id="why-parents-care">
+      <div class="container max-w-900">
+        <div class="section-header text-center">
+          <div class="section-tag gsap-reveal">INTENTIONAL ENGAGEMENT</div>
+          <h2 class="section-title gsap-reveal">MORE THAN <span class="gradient-text">SCREEN TIME.</span></h2>
+          <p class="section-subtitle gsap-reveal">Replacing passive consumption with active, relationship-driven exploration.</p>
+        </div>
+
+        <div class="comparison-grid gsap-reveal tilt-card">
+          <div class="comp-col comp-traditional">
+            <div class="comp-header">Traditional Screen Entertainment</div>
+            <ul>
+              <li>❌ Short-term endless loop engagement</li>
+              <li>❌ Gamified numerical levels & addicting loops</li>
+              <li>❌ Passive content consumption</li>
+              <li>❌ One-size-fits-all generic characters</li>
+            </ul>
+          </div>
+          <div class="comp-col comp-furora">
+            <div class="comp-header">The FURORA Companion Experience</div>
+            <ul>
+              <li>✅ Evolving personal companion relationship</li>
+              <li>✅ Meaningful choices & personal growth</li>
+              <li>✅ Encourages active curiosity & creativity</li>
+              <li>✅ Uniquely evolves to match your child</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 12 — BUSINESS MODEL -->
+    <section class="business-section section-padding" id="pricing">
+      <div class="container text-center max-w-750">
+        <div class="section-tag gsap-reveal">MEMBERSHIP MODEL</div>
+        <h2 class="section-title gsap-reveal">START FREE. <span class="gradient-text">GROW WITH FURORA.</span></h2>
+        <p class="section-subtitle gsap-reveal">A transparent subscription-first experience for families.</p>
+
+        <div class="tier-cards-grid gsap-reveal">
+          <div class="tier-card tier-free tilt-card">
+            <div class="tier-badge">INTRODUCTORY</div>
+            <h3 class="tier-title">Free Experience</h3>
+            <p class="tier-desc">Introduce your family to FURORA. Choose your companion and experience the initial discovery journey.</p>
+          </div>
+
+          <div class="tier-card tier-premium highlight-tier tilt-card">
+            <div class="tier-badge badge-popular">RECOMMENDED</div>
+            <h3 class="tier-title">Premium Subscription</h3>
+            <p class="tier-desc">Unlocks deeper companion personalisation, expanded daily experiences, and continuous personality evolution over time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 13 — FAQ -->
+    <section class="faq-section section-padding" id="faq">
+      <div class="container max-w-800">
+        <div class="section-header text-center">
+          <div class="section-tag gsap-reveal">QUESTIONS & ANSWERS</div>
+          <h2 class="section-title gsap-reveal">FREQUENTLY ASKED <span class="gradient-text">QUESTIONS</span></h2>
+          <p class="section-subtitle gsap-reveal">Everything you need to know about FURORA.</p>
+        </div>
+
+        <div class="faq-accordion gsap-reveal">
+          <!-- Q1 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What is FURORA?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>FURORA is a next-generation digital companion designed for children. Unlike traditional virtual pets, FURORA learns about your child's unique interests, develops its own personality, and evolves over time through shared experiences.</p>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What age is FURORA designed for?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>FURORA is primarily designed for children aged approximately 6 to 12 years old, with parent-managed controls suitable for growing families.</p>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is FURORA a game?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>FURORA is an interactive digital companion experience rather than a conventional game. While it includes playful activities, the primary goal is building an evolving relationship rather than earning points or beating levels.</p>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How does FURORA develop its personality?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>As your child interacts with floating experiences (questions, games, music, art, exploration), the FURORA Core absorbs these memory preferences. Over time, your companion adapts its expressions, behaviors, and responses to reflect your child's unique journey.</p>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is FURORA safe for children?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>FURORA is designed with child safety, privacy, and parental control at its core. It operates within strict safety boundaries without open social rooms or targeted advertising.</p>
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Does FURORA collect my child's personal data?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. FURORA adheres to strict data minimisation principles. We collect only the essential interaction data required to personalise the companion experience, managed under parent-approved consent.</p>
+            </div>
+          </div>
+
+          <!-- Q7 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Do parents control the account?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Parent accounts manage child profiles, subscription options, permissions, and privacy settings at all times.</p>
+            </div>
+          </div>
+
+          <!-- Q8 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is FURORA free to start?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! Families can begin with a free introductory experience to meet their FURORA and explore initial companion discovery before choosing a premium subscription.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 14 — FINAL CTA -->
+    <section class="final-cta-section section-padding" id="final-cta">
+      <div class="container text-center max-w-700 gsap-reveal">
+        <div class="badge-pill">
+          <span class="sparkle">✦</span>
+          <span>BEGIN YOUR JOURNEY</span>
+        </div>
+        <h2 class="final-cta-headline">
+          READY TO MEET YOUR <span class="gradient-text">FURORA?</span>
+        </h2>
+        <p class="final-cta-subtext">
+          Choose a companion. Discover what makes you unique. Grow together.
+        </p>
+
+        <div class="final-cta-buttons">
+          <a href="#creatures" class="btn btn-primary btn-xl glow-btn magnetic-btn">
+            <span>MEET YOUR FURORA</span>
+            <span class="btn-sparkle">✦</span>
+          </a>
+          <a href="#for-parents" class="btn btn-secondary btn-xl magnetic-btn">
+            <span>LEARN ABOUT SAFETY</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="FURORA Logo" class="footer-logo">
+        <p class="footer-tagline">A digital companion that grows with the child.</p>
+        <div class="footer-trust">
+          <span>🛡️ Designed with child safety, privacy and parental control at its core.</span>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#creatures">Choose Companion</a></li>
+          <li><a href="#pillars">CARE PLAY LEARN EXPLORE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Parents</h4>
+        <ul>
+          <li><a href="#for-parents">Child Safety</a></li>
+          <li><a href="#for-parents">Privacy Policy</a></li>
+          <li><a href="#faq">Parent FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 FURORA. All rights reserved. Built for children, trusted by parents.</p>
+    </div>
+  </footer>
+
+  <!-- JS Engine Scripts -->
+  <script src="js/three-core.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
